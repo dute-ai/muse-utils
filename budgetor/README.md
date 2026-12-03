@@ -10,6 +10,9 @@ gates launches against the remaining budget.
 Budgetor is a deterministic service, not an agent: agents request,
 policy decides, only the human approves exceptions.
 
+Design: [budgetor-spec.md](budgetor-spec.md) — the lease protocol and
+signal ladder.
+
 ## Components
 
 - `agent_meter.py` — read-only token meter for Claude Code and Codex
