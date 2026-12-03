@@ -207,7 +207,16 @@ Ordered by what the measured burn says matters — context re-reads first:
    Codex members therefore remain app-started + self-check-in until
    the provider entitles the CLI channel to the newer models. App (GUI)
    sessions remain unlaunchable externally by design.
-5. Hooks — Claude Code PreToolUse / Codex equivalent: hard enforcement
+5. Hooks (built Dec 2026) — `budgetor_hook.py`: Claude Code PreToolUse
+   hook, stdlib-only, fail-open (any error allows). Blocks (exit 2 + reason
+   on stderr, the mechanism subagent-budget ships) only when a member's
+   per-member token cap (`cap_5h` / `cap_7d` in teams.yaml) is exceeded,
+   with burn attributed from the transcripts by project + pool + model;
+   member identity is read from the session transcript's own
+   budget_check declaration. No cap set = observe-only. Mismatch is
+   warn-only in v1. Codex has no PreToolUse hook surface, so its
+   enforcement stays the launcher gate + app self-check-in. Registration
+   in settings.json is a separate, human-chosen step.
 6. Lease grant/settle — full protocol, granted to team members
 7. Scheduler — reset-aware deferral and cross-pool failover
 

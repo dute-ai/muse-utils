@@ -32,6 +32,13 @@ signal ladder.
   set at launch, after a pre-flight `budget_check` gate. Headless,
   tmux, and Terminal.app-spawned modes (macOS keychain credentials are
   only reachable from processes inside the GUI login session).
+- `budgetor_hook.py` — Claude Code PreToolUse hook: hard enforcement.
+  Blocks a tool call (exit 2, reason on stderr) only when a team
+  member's per-member token cap (`cap_5h` / `cap_7d` in the registry)
+  is exceeded, with burn attributed from the transcripts. Fail-open by
+  design, and observe-only until a cap is set. Claude Code only —
+  Codex has no equivalent hook surface. Registration in
+  `settings.json` is a separate, human-chosen step.
 
 ## Status
 

@@ -134,7 +134,8 @@ def save_registry(reg, path=REGISTRY_PATH):
         out.append("    members:")
         for m in entry.get("members", []):
             first = True
-            for k in ("name", "role", "pool", "model", "effort", "context_scope"):
+            for k in ("name", "role", "pool", "model", "effort", "context_scope",
+                      "cap_5h", "cap_7d"):
                 if k not in m or m[k] is None:
                     continue
                 prefix = "      - " if first else "        "
