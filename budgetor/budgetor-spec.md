@@ -198,10 +198,15 @@ Ordered by what the measured burn says matters — context re-reads first:
    server-side (`model_not_in_accessible_catalog`) — every successful
    astra session originated from Codex Desktop (embedded alpha engine).
    Updating the CLI did not change this; it is an
-   entitlement-by-client difference. Open route: launch Codex members
-   through the Desktop app-server daemon (`codex app-server` /
-   `--remote`, experimental). App (GUI) sessions remain unlaunchable
-   externally by design.
+   entitlement-by-client difference. The app-server route was tested
+   and is closed: the Desktop app's server listens on stdio only
+   (no attachable endpoint), and the standalone package's remote-control
+   daemon (`codex exec --remote`) rejects local exec connections
+   (401; pairing is for external remote-control clients) — and being the
+   release-channel binary, it would carry the CLI's entitlement anyway.
+   Codex members therefore remain app-started + self-check-in until
+   the provider entitles the CLI channel to the newer models. App (GUI)
+   sessions remain unlaunchable externally by design.
 5. Hooks — Claude Code PreToolUse / Codex equivalent: hard enforcement
 6. Lease grant/settle — full protocol, granted to team members
 7. Scheduler — reset-aware deferral and cross-pool failover
